@@ -52,9 +52,15 @@ void row_sums(int r, int c, int m[r][c]){
     print_array(r, sums);
 }
 
-transpose(int r, int c, int m[r][c]){
+void transpose(int r, int c, int m[r][c]){
 
-    
+    for(int i = 0; i<c ; i++){
+        for(int j = 0; j<r; j++){
+            printf("%d ", m[j][i]);
+
+        }
+        printf("\n");
+    }
 
 }
 
@@ -72,6 +78,9 @@ int main(){
     printf("\n");
     printf("Row sums: \n");
     row_sums(2,3,matrix);
+    printf("\n");
+    printf("Transpose: \n");
+    transpose(2,3, matrix);
 
     return 0;
 }
