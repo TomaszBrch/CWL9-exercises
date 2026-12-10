@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <limits.h>
 void print_array(int n, int *arr){
 
     for(int i = 0 ;i<n;i++){
@@ -64,6 +65,22 @@ void transpose(int r, int c, int m[r][c]){
 
 }
 
+int max_element(int r, int c, int m[r][c]){
+
+    int max = INT_MIN;
+
+    for(int i = 0; i<r;i++){
+        for(int j =0;j<c;j++){
+            if(m[i][j]>max){
+                max = m[i][j];
+            }
+        }
+    }
+
+    return max;
+
+}
+
 
 
 int main(){
@@ -81,6 +98,6 @@ int main(){
     printf("\n");
     printf("Transpose: \n");
     transpose(2,3, matrix);
-
+    printf("Max %d", max_element(2,3,matrix));
     return 0;
 }
