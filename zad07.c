@@ -72,7 +72,6 @@ int main(){
     int max_word_len = INT_MIN;
     int word_beg;
     int word_end;
-    char longest_word[100] ="";
 
 
     FILE *fptr;
@@ -80,49 +79,45 @@ int main(){
     fptr = fopen("tekst.txt", "r");
 
     if(!fptr){
+
         printf("Error opening file");
 
         return 1;
     }
 
     char buffer[4096];
+    char max_word[4096]="";
 
-    while(fgets(buffer, sizeof(buffer), fptr)){
-    
-        for(int i = 0; i<my_strlen(buffer); i++){
-            chars++;
-        }
-        for(int i = 0; i<my_strlen(buffer); i++){
-            while(is_white(buffer[i])){
-                i++;
-            }
-            words += 1;
-            word_beg = i;
-            while(!is_white(buffer[i])){
-                temp_word_len++;
-                i++;
-            }
-            word_end = i;
+while (fgets(buffer, sizeof(buffer), fptr)) {
+    chars += my_strlen(buffer);
 
-            if(temp_word_len > max_word_len){
-                max_word_len = temp_word_len;
-                
-                char max_word[word_end-word_beg];
-                strcpy(max_word, buffer);
-                memmove(max_word, max_word+word_beg, word_end-word_beg+1);
-                
-                
-                
-
-
-                printf("%s: ", max_word);
-            }
-
+    int i = 0;
+    while (buffer[i] != '\0') {
+ 
+        while (buffer[i] != '\0' && is_white(buffer[i])) {
+            i++;
         }
 
+        if (buffer[i] == '\0') {
+            break;
+        }
 
-    
+        words++;
+        word_beg = i;
+
+        while (buffer[i] != '\0' && !is_white(buffer[i])) {
+            i++;
+        }
+        word_end = i;
+
+        int temp_word_len = word_end - word_beg;
+        if (temp_word_len > max_word_len) {
+            max_word_len = temp_word_len;
+            memcpy(max_word, &buffer[word_beg], max_word_len);
+            max_word[max_word_len] = '\0';
+        }
     }
+}
     
     
     
@@ -132,7 +127,7 @@ int main(){
 
     printf("Words: %d\n", words);
 
-    printf("Longest word %s\n", longest_word);
+    printf("Longest word: %s\n", max_word);
 
 
 
