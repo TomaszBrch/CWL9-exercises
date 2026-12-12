@@ -36,6 +36,13 @@ int main(){
 
     printf("Searching for substring ex in text: %s\n", res);
 
+    char words[] = "apple,banana;citreon";
+
+    char *token = strtok(words, ",;");
+    while(token != NULL){
+        printf("%s\n", token);
+        token = strtok(NULL, ",;");
+    }
 
     return 0;
 }
