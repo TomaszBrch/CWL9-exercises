@@ -68,8 +68,7 @@ int main(){
 
     int chars=0;
     int words=0;
-    int temp_word_len=0;
-    int max_word_len = INT_MIN;
+    int max_word_len =0;
     int word_beg;
     int word_end;
 
