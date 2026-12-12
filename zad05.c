@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 int main(){
 
@@ -43,6 +44,22 @@ int main(){
         printf("%s\n", token);
         token = strtok(NULL, ",;");
     }
+
+    const char *t1 = "    -42abc";
+    char *end = NULL;
+
+    long num = strtol(t1, &end, 10);
+
+    printf("Thsis is strtol %ld, with reminder: %s\n", num, end);
+
+
+    char buf[20];
+
+    int nums = snprintf(buf, sizeof(buf), "This is %s", "Text");
+
+    printf("Buf: %s\n", buf);
+
+    printf("String converted to numbers %d\n", nums);
 
     return 0;
 }
