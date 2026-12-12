@@ -10,8 +10,7 @@ int main(){
 
     printf("lit -> %zu\n", strlen(lit));
 
-    buf[0] = 'T';
-    printf("Zmodyfikowany buf: %s\n", buf);
+    //lit[0] = 'T';
 
 
 
