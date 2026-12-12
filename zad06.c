@@ -33,15 +33,36 @@ void my_strrev(char *s){
     }
 }
 
+void my_to_upper(char *s){
+
+    int i = 0;
+
+    while(s[i]){
+
+        if(s[i]>='a' && s[i]<='z'){
+            s[i] += 'A' - 'a';
+        }
+        i+=1;
+
+    }
+
+}
+
 int main(){
 
     printf("The size of string 'Hello' is: %lu\n", my_strlen("Hello"));
 
     char s[] = "Hello";
 
-    my_strrev(s);
+    char rev_s[] = "Hello";
 
-    printf("This is 'Hello' reversed with my_strrev: %s\n", s);
+    my_strrev(rev_s);
+
+    printf("This is 'Hello' reversed with my_strrev: %s\n", rev_s);
+
+    my_to_upper(s);
+
+    printf("This is 'Hello' turned to upper with my_upper: %s\n", s);
 
 
     return 0;
