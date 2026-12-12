@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
-
+#include <string.h>
 size_t my_strlen(const char *s){
 
     int i = 0;
@@ -70,13 +70,29 @@ void my_trim(char *s){
 
     size_t len = my_strlen(s);
     
-    for(int i = 0; i<=(int)len/2; i++){
+    size_t start = 0;
 
-        if(is_white(s[len-i-1])){
-            s[len-i-1] = '\0';
-        }
-
+    while(start<len && is_white(s[start])){
+        start++;
     }
+
+    if(start == len){
+        s[0] = '\0';
+        return;
+    }
+
+    size_t end = len - 1;
+
+    while(end>0 && is_white(s[end])){
+        end--;
+    }
+
+    size_t new_len = end - start + 1;
+
+    if(start>0){
+        memmove(s, s+start, new_len);
+    }
+    s[new_len] = '\0';
 }
 
 
